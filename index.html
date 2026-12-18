@@ -28,11 +28,11 @@
   <div class="logo"><i class="y"></i><i class="g"></i><i class="b"></i><i class="r"></i></div>
   <h1>GAME HUB</h1>
   <p id="msg">Loading game&hellip;</p>
-  <a class="btn hide" id="dl" href="https://uvibhxfykplnajxopihb.supabase.co/storage/v1/object/public/files/app-chat/code-interpreter/game_hub_v58_c99787ec.html" download="game_hub.html">Download the game instead</a>
+  <a class="btn hide" id="dl" href="https://uvibhxfykplnajxopihb.supabase.co/storage/v1/object/public/files/app-chat/code-interpreter/game_hub_v59_3aac4baf.html" download="game_hub.html">Download the game instead</a>
 </div>
 <script>
 (function(){
-  var SRC = "https://uvibhxfykplnajxopihb.supabase.co/storage/v1/object/public/files/app-chat/code-interpreter/game_hub_v58_c99787ec.html";
+  var SRC = "https://uvibhxfykplnajxopihb.supabase.co/storage/v1/object/public/files/app-chat/code-interpreter/game_hub_v59_3aac4baf.html";
   var CN = "gh-game-v1";
   try{ if('caches' in window){ caches.delete('gh-music-v1'); } }catch(e){}
   function fail(){
@@ -44,7 +44,7 @@
     if(!('caches' in window)) return Promise.reject();
     return caches.open(CN).then(function(c){ return c.match(SRC); }).then(function(r){ if(!r) throw 0; return r.text(); });
   }
-  var t = setTimeout(function(){ fromCache().then(show).catch(fail); }, 15000);
+  var t = setTimeout(function(){ document.getElementById('msg').textContent = "Still loading\u2026 (slow connection)"; }, 25000);
   fetch(SRC, {cache: "no-cache"})
     .then(function(r){ if(!r.ok) throw new Error(r.status); var c=r.clone(); if('caches' in window){ caches.open(CN).then(function(cc){ cc.put(SRC,c); }).catch(function(){}); } return r.text(); })
     .then(function(html){ clearTimeout(t); if (html.indexOf("<html") === -1) throw new Error("bad file"); show(html); })
